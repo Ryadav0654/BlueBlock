@@ -41,7 +41,7 @@ const Marketplace = () => {
       totalCredits: 1250,
       cobenefits: ['Tiger Habitat', 'Flood Protection', 'Local Employment', 'Fishery Support'],
       sdgs: [14, 15, 13, 1],
-      images: ['https://images.pexels.com/photos/4894180/pexels-photo-4894180.jpeg'],
+      images: ['https://images.pexels.com/photos/1310755/pexels-photo-1310755.jpeg'],
       verification: 'NCCR Verified',
       vintage: '2024',
       rating: 4.8,
@@ -60,7 +60,7 @@ const Marketplace = () => {
       totalCredits: 1580,
       cobenefits: ['Migratory Birds', 'Fishery Support', 'Water Quality', 'Tourism'],
       sdgs: [6, 14, 15, 8],
-      images: ['https://images.pexels.com/photos/4894172/pexels-photo-4894172.jpeg'],
+      images: ['https://images.pexels.com/photos/1563604/pexels-photo-1563604.jpeg'],
       verification: 'NCCR Verified',
       vintage: '2024',
       rating: 4.9,
@@ -79,7 +79,7 @@ const Marketplace = () => {
       totalCredits: 720,
       cobenefits: ['Marine Sanctuary', 'Tourism', 'Carbon Storage', 'Coastal Protection'],
       sdgs: [14, 8, 13, 11],
-      images: ['https://images.pexels.com/photos/4894169/pexels-photo-4894169.jpeg'],
+      images: ['https://images.pexels.com/photos/1481581/pexels-photo-1481581.jpeg'],
       verification: 'NCCR Verified',
       vintage: '2024',
       rating: 4.7,
@@ -98,7 +98,7 @@ const Marketplace = () => {
       totalCredits: 890,
       cobenefits: ['Water Quality', 'Tourism', 'Local Employment', 'Flood Control'],
       sdgs: [6, 8, 13, 11],
-      images: ['https://images.pexels.com/photos/4894175/pexels-photo-4894175.jpeg'],
+      images: ['https://images.pexels.com/photos/109391/pexels-photo-109391.jpeg'],
       verification: 'NCCR Verified',
       vintage: '2024',
       rating: 4.6,
@@ -117,7 +117,7 @@ const Marketplace = () => {
       totalCredits: 450,
       cobenefits: ['Salt Production', 'Bird Habitat', 'Coastal Defense', 'Traditional Livelihoods'],
       sdgs: [1, 8, 13, 15],
-      images: ['https://images.pexels.com/photos/4894171/pexels-photo-4894171.jpeg'],
+      images: ['https://images.pexels.com/photos/572937/pexels-photo-572937.jpeg'],
       verification: 'NCCR Verified',
       vintage: '2024',
       rating: 4.5,
@@ -253,7 +253,7 @@ const Marketplace = () => {
               <div className="p-6">
                 {/* Project Header */}
                 <div className="space-y-3 mb-6">
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-teal-600 transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-orange-500 transition-colors">
                     {project.name}
                   </h3>
                   

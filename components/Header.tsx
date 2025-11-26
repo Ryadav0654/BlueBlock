@@ -8,7 +8,7 @@ const Navigation = () => {
   const navItems = [
     { label: "Marketplace", href: "marketplace" },
     { label: "About", href: "#about" },
-    { label: "Verification", href: "#verification" },
+    { label: "Verification", href: "admin" },
     { label: "Impact", href: "#impact" },
   ];
 

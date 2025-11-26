@@ -57,10 +57,11 @@ const HeroSection = () => {
               Submit Project
               <ArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
-            <button  className="flex bg-transparent shadow-glow hover:shadow-lg  transition-all font-display font-normal group gap-x-3 items-center align-center px-4 py-3 cursor-pointer rounded-full border border-white/20 shadow-md shadow-orange-200">
+            <Link  className="flex bg-transparent shadow-glow hover:shadow-lg  transition-all font-display font-normal group gap-x-3 items-center align-center px-4 py-3 cursor-pointer rounded-full border border-white/20 shadow-md shadow-orange-200"
+            href="/marketplace">
               <Play className="w-5 h-5 group-hover:scale-110 transition-transform" />
               Explore Marketplace
-            </button>
+            </Link>
           </div>
 
           {/* Live Stats Dashboard */}

@@ -10,12 +10,19 @@ const UploadProject = () => {
     projectLead: '',
     contact: '',
     ecosystem: '',
-    boundaries: null,
-    droneData: null,
-    sitePhotos: [],
-    biomassData: null,
-    communityAgreement: null
+    boundaries: null as File | null,
+    droneData: null as File | null,
+    sitePhotos: null as File | null,
+    biomassData: null as File | null,
+    communityAgreement: null as File | null
   });
+
+  const handleConfirm = () => {
+    alert('Data secured and submitted successfully! Your project will be reviewed shortly.\n\n' +
+      'hash: 0x1234567890abcdef123890abcdef1234567890abcdef1267890abcdef'
+    );
+    setCurrentStep(1);
+  };
 
   const steps = [
     { number: 1, title: 'Project Details', icon: FileText },
@@ -135,14 +142,20 @@ const UploadProject = () => {
                 
                 <div className="text-sm text-slate-500">or</div>
                 
-                <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-orange-500 transition-colors cursor-pointer">
+                <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-orange-500 transition-colors cursor-pointer flex items-center justify-center">
                   <Upload className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-600">Upload KML or GeoJSON file</p>
+                  <input type="file" onChange={(e) => {
+                    e.preventDefault();
+                    const file = e.target.files?.[0] as File;
+                    if (file) {
+                      setFormData(prev => ({ ...prev, boundaries: file }));
+                    }
+                  }} className="text-md text-slate-600 "/>
                 </div>
               </div>
             </div>
 
-            {formData.boundaries && (
+            {formData.boundaries !== null && (
               <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="h-5 w-5 text-orange-500" />
@@ -168,22 +181,26 @@ const UploadProject = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-slate-900">Drone Orthomosaic</h4>
-                    <p className="text-sm text-slate-600">GeoTIFF format required</p>
+                    <p className='text-sm text-slate-600'>Upload a drone orthomosaic</p>
                   </div>
                 </div>
                 
                 <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-orange-500 transition-colors cursor-pointer">
                   <Upload className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-600 text-center">
-                    Drop GeoTIFF file here or click to browse
-                  </p>
+                  <input type="file" onChange={(e) => {
+                    e.preventDefault();
+                    const file = e.target.files?.[0] as File;
+                    if (file) {
+                      setFormData(prev => ({ ...prev, droneData: file }));
+                    }
+                  }} className="text-md text-slate-600 "/>
                 </div>
 
                 {formData.droneData && (
                   <div className="mt-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
                     <div className="flex items-center space-x-2">
                       <CheckCircle className="h-4 w-4 text-orange-500" />
-                      <span className="text-sm text-orange-800">✅ Geodata Found</span>
+                      <span className="text-sm text-orange-800">✅ GeoData Found</span>
                     </div>
                   </div>
                 )}
@@ -203,9 +220,13 @@ const UploadProject = () => {
                 
                 <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-seafoam-400 transition-colors cursor-pointer">
                   <Camera className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-600 text-center">
-                    Drop photos here or click to browse
-                  </p>
+                  <input type="file" onChange={(e) => {
+                    e.preventDefault();
+                    const file = e.target.files?.[0] as File;
+                    if (file) {
+                      setFormData(prev => ({ ...prev, sitePhotos: file}));
+                    }
+                  }} className="text-md text-slate-600 "/>
                 </div>
               </div>
 
@@ -223,9 +244,15 @@ const UploadProject = () => {
                 
                 <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-yellow-400 transition-colors cursor-pointer">
                   <FileText className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-600 text-center">
-                    Drop data file here or click to browse
-                  </p>
+                  <input type="file"
+                  placeholder="Upload Biomass Data"
+                  onChange={(e) => {
+                    e.preventDefault();
+                    const file = e.target.files?.[0] as File;
+                    if (file) {
+                      setFormData(prev => ({ ...prev, biomassData: file }));
+                    }
+                  }} className="text-md text-slate-600 "/>
                 </div>
 
                 {formData.biomassData && (
@@ -252,9 +279,13 @@ const UploadProject = () => {
                 
                 <div className="border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-coral-400 transition-colors cursor-pointer">
                   <FileText className="h-8 w-8 text-slate-400 mx-auto mb-2" />
-                  <p className="text-sm text-slate-600 text-center">
-                    Drop PDF file here or click to browse
-                  </p>
+                  <input type="file" onChange={(e) => {
+                    e.preventDefault();
+                    const file = e.target.files?.[0] as File;
+                    if (file) {
+                      setFormData(prev => ({ ...prev, communityAgreement: file }));
+                    }
+                  }} className="text-md text-slate-600 "/>
                 </div>
               </div>
             </div>
@@ -399,7 +430,7 @@ const UploadProject = () => {
               <ChevronRight className="h-5 w-5" />
             </button>
           ) : (
-            <button className="flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-seafoam-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-orange-500 hover:to-seafoam-600 transition-all duration-200 shadow-xl hover:shadow-orange-500/25">
+            <button className="flex items-center space-x-2 bg-gradient-to-r from-orange-500 to-seafoam-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-orange-500 hover:to-seafoam-600 transition-all duration-200 shadow-xl hover:shadow-orange-500/25" onClick={handleConfirm}>
               <span>Confirm & Secure Data</span>
             </button>
           )}
